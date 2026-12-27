@@ -1,0 +1,28 @@
+{
+  "startedUtc": "2026-12-27T15:10:57.848911+00:00",
+  "projectId": "1909314",
+  "account": "primary",
+  "tokenEnv": "CURSEFORGE_API_TOKEN",
+  "sha256": "f934e14d6a4a7076db988720f9a4ab8fef59dee05c806cbecf13e49c9aee2c9d",
+  "metadata": {
+    "changelog": "## 1.0.0 for Minecraft 1.20.1 Forge\n\nInitial release targeting **PasterDream** beta0.4.2 (Forge 1.20.1).\n\n- **Stability & Multiplayer**: Fixes dedicated server crashes, stalled delayed tasks, false End-credits triggers on dimension change, and client preview-world terrain crashes; isolates workshop forge/anvil recipes per block with reload persistence and synchronizes Dream Cauldron crafting.\n- **Performance & Summon Caps**: Optimizes frequent entity scans, idle dungeon ticks, and redundant syncing; reduces oversized entity tracking ranges, adds configurable summon caps, and enables streaming for large audio files.\n- **Bags, Containers & Automation**: Fixes offhand Storage Bag opening, bag-in-bag exploits, Blueprint paging sync, and structure chest loot generation; protects output and restricted slots across machines and workshop blocks from hoppers/pipes.\n- **Combat, Effects & Game Modes**: Fixes Prayer and buff attribute glitches, armor set Health Boost cleanup, effect tick interruptions, game mode restoration after arenas/protected zones, vulnerability scaling, charge AI, and repeated one-time interactions.\n- **Maps, Tools & Assets**: Adds map colors to 271 invisible blocks, fixes block lighting, mining/stripping tags, shear and mob drops, model/animation paths, and container/message localization.\n\n---\n\n## 1.0.0 版（Minecraft 1.20.1 Forge）\n\n首个正式版本，适配 **帕斯特之梦（PasterDream）** beta0.4.2（Forge 1.20.1）。\n\n- **稳定性与多人同步**：修复专服崩溃、延迟任务积压、跨维度误弹通关界面及预览世界地形生成异常；工坊锻炉与铁砧按设备独立保存原胚并支持存档重载，梦境锅改为同锅统一校验结算。\n- **性能与刷怪控制**：优化高频实体检测、地牢入口空转与冗余发包，收敛过大的实体追踪距离，新增可配置召唤物数量上限，并为大体积音效启用流式加载。\n- **背包、容器与自动化**：修复副手开储物袋、储物袋套娃、蓝图翻页同步及结构箱战利品生成问题；为梦境锅、暗影高炉、蓄能器、梦境刷怪方块与工坊设备补全漏斗/管道槽位限制。\n- **战斗、效果与模式安全**：修复祈愿等效果属性异常、套装卸除误删外部生命提升或同刻升级药水、离开竞技场与守护区域错误改回生存模式，以及易伤倍率、冲锋目标丢失和一次性交互重复结算。\n- **地图、工具与资源补全**：为 271 个隐形方块补齐地图色，修正方块遮光、挖掘与去皮标签、剪刀与实体掉落、模型动画路径引用，并补齐容器与提示文本本地化键。",
+    "changelogType": "markdown",
+    "displayName": "1.20.1-Forge-PasterDream Bug Fixes-1.0.0",
+    "gameVersions": [
+      9990,
+      7498,
+      8326,
+      9638,
+      9639
+    ],
+    "releaseType": "release",
+    "relations": {
+      "projects": [
+        {
+          "slug": "pasterdream",
+          "type": "requiredDependency"
+        }
+      ]
+    }
+  }
+}

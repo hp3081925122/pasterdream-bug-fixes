@@ -1,0 +1,47 @@
+{
+  "portal": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "pasterdream:portal",
+        "stream": true
+      }
+    ]
+  },
+  "losemind0": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "pasterdream:losemind0",
+        "stream": true
+      }
+    ]
+  },
+  "shadow_vortex": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "pasterdream:shadow_vortex",
+        "stream": true
+      }
+    ]
+  },
+  "shadow_biome_0": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "pasterdream:shadow_biome_0",
+        "stream": true
+      }
+    ]
+  },
+  "aaroncos_music": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "pasterdream:aaroncos_music",
+        "stream": true
+      }
+    ]
+  }
+}
