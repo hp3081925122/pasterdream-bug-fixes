@@ -1,5 +1,7 @@
 package com.hp.pasterdreambugfix.mixin;
 
+import com.hp.pasterdreambugfix.Pasterdreambugfix;
+import com.hp.pasterdreambugfix.WorldStructureState;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.eventbus.api.Event;
@@ -15,6 +17,14 @@ abstract class WorldLoadMixin {
             at = @At("HEAD"), cancellable = true)
     private static void pd$generateOnServer(Event event, LevelAccessor world, CallbackInfo ci) {
         // 客户端预览世界可能尚未绑定委托对象，连查询地表高度也不安全。
-        if (!(world instanceof ServerLevel)) ci.cancel();
+        if (!(world instanceof ServerLevel level)) {
+            ci.cancel();
+            return;
+        }
+        // 按维度持久化固定世界结构生成状态，避免每次进档重复放置 8.5 万方块并覆盖灯笼与玩家建筑。
+        if (Pasterdreambugfix.worldStructuresOnce()) {
+            WorldStructureState.handleLoad(level);
+            ci.cancel();
+        }
     }
 }

@@ -34,6 +34,8 @@ public final class Pasterdreambugfix {
     public static final ForgeConfigSpec.BooleanValue FIRE_TRAIL;
     public static final ForgeConfigSpec.IntValue SUMMON_LIMIT;
     public static final ForgeConfigSpec.IntValue COTTAGE_WEIGHT;
+    public static final ForgeConfigSpec.BooleanValue WORLD_STRUCTURES_ONCE;
+    public static final ForgeConfigSpec.BooleanValue RESTORE_MELTDREAM_CHEST_LOOT;
     private static final ForgeConfigSpec.IntValue TRACKING;
     private static final ForgeConfigSpec.BooleanValue MAP_COLORS;
     private static final ForgeConfigSpec SPEC;
@@ -47,7 +49,19 @@ public final class Pasterdreambugfix {
                 .defineInRange("summonLimit", 24, 0, 1024);
         COTTAGE_WEIGHT = builder.comment("沙漠村庄小屋抽取权重。小屋占地较大，默认 10。0 关闭村庄注入，不影响野外小屋，重启生效。")
                 .defineInRange("desertCottageWeight", 10, 0, 150);
+        WORLD_STRUCTURES_ONCE = builder.comment("仅在每个维度首次加载时生成原模组的固定世界结构（地下暗影门、出生点梦境裂隙与暗影出生点），避免重复进档卡顿及覆盖已有方块与灯笼状态。关闭后恢复每次进档重新放置。")
+                .define("worldStructuresOnce", true);
+        RESTORE_MELTDREAM_CHEST_LOOT = builder.comment("恢复 beta0.4.2 中融梦宝箱二阶/三阶震动对应的稀有战利品结算，解决开箱始终只出基础低级物品的问题。")
+                .define("restoreMeltdreamChestLoot", true);
         SPEC = builder.build();
+    }
+
+    public static boolean worldStructuresOnce() {
+        return !SPEC.isLoaded() || WORLD_STRUCTURES_ONCE.get();
+    }
+
+    public static boolean restoreMeltdreamChestLoot() {
+        return !SPEC.isLoaded() || RESTORE_MELTDREAM_CHEST_LOOT.get();
     }
 
     public Pasterdreambugfix(FMLJavaModLoadingContext context) {

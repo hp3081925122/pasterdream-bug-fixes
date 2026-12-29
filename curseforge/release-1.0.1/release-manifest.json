@@ -1,0 +1,32 @@
+{
+  "projectId": "1909314",
+  "account": "primary",
+  "files": [
+    {
+      "minecraft": "1.20.1",
+      "artifact": "E:\\模组\\发cf的模组\\AAA-MCR bug 修复\\帕斯特之梦bug修复\\1201-forge-pasterdreambugfix\\build\\libs\\pasterdreambugfix-1.20.1-forge-1.0.1.jar",
+      "sha256": "67295b6dee0e230ba08b9327519a90b146f3d5f905fd2a938f4cf19b52dc9d3c",
+      "metadata": {
+        "changelog": "## 1.0.1 for Minecraft 1.20.1 Forge\n\n- **One-Time World Structures**: Fixed-position structures (underground shadow door, spawn Dyedream Crack, and Lamp Shadow spawn platform) are now generated only once per dimension instead of being re-placed on every world load, significantly reducing world-load lag and preventing player builds and unlocked Twilight Lantern states from being overwritten. Existing saves automatically detect already-generated structures without overwriting them. Configurable via `worldStructuresOnce` (default `true`).\n- **Meltdream Chest Rare Loot**: Restored the missing tier-2 and tier-3 rare loot drops for Meltdream Chests in PasterDream beta0.4.2, so higher-tier chest shakes properly award rare trinkets and equipment instead of only basic loot. Configurable via `restoreMeltdreamChestLoot` (default `true`).\n\n---\n\n## 1.0.1 版（Minecraft 1.20.1 Forge）\n\n- **固定世界结构一次性生成**：地下暗影门、出生点梦境裂隙与暗影世界出生点改为每个维度仅首次加载时生成，不再每次进档或重启服务器重复放置，大幅减少进档卡顿，同时避免覆盖玩家建造的方块以及重置已解锁的暮影灯笼状态。旧存档升级时会自动识别已有结构并跳过覆盖。可通过配置项 `worldStructuresOnce`（默认 `true`）开关。\n- **恢复融梦宝箱稀有战利品**：修复帕斯特之梦 beta0.4.2 中融梦宝箱二阶与三阶震动缺失稀有战利品结算的问题，使高阶震动正常开出对应的稀有饰品与装备，而非始终只出基础低级物品。可通过配置项 `restoreMeltdreamChestLoot`（默认 `true`）开关。",
+        "changelogType": "markdown",
+        "displayName": "1.20.1-Forge-PasterDream Bug Fixes-1.0.1",
+        "gameVersions": [
+          9990,
+          7498,
+          8326,
+          9638,
+          9639
+        ],
+        "releaseType": "release",
+        "relations": {
+          "projects": [
+            {
+              "slug": "pasterdream",
+              "type": "requiredDependency"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

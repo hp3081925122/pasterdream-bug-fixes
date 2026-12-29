@@ -72,6 +72,8 @@
     "LootContainerMixin",
     "LootMenuMixin",
     "MeltDreamEnergyDeltaMixin",
+    "MeltdreamChestLoot2Mixin",
+    "MeltdreamChestLoot3Mixin",
     "MembraneMixin",
     "MenuNameMixin",
     "MessageMixin",
