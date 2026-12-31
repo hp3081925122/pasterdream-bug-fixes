@@ -131,7 +131,21 @@ tasks.named('processResources', ProcessResources).configure {
 }
 
 tasks.named('jar', Jar).configure {
-    filesMatching('pasterdreambugfix.refmap.json') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+    // 开发运行目录可能保留上次的映射。正式包只接收本次编译由 MixinGradle 提供的文件。
+    def refmapName = 'pasterdreambugfix.refmap.json'
+    def devRefmap = layout.buildDirectory.file("resources/main/${refmapName}")
+    def generatedRefmap = layout.buildDirectory.file("tmp/compileJava/${refmapName}")
+    filesMatching(refmapName) { entry ->
+        if (entry.file == devRefmap.get().asFile) entry.exclude()
+    }
+    doLast {
+        new java.util.zip.ZipFile(archiveFile.get().asFile).withCloseable { zip ->
+            def entry = zip.getEntry(refmapName)
+            if (!entry || !Arrays.equals(zip.getInputStream(entry).bytes, generatedRefmap.get().asFile.bytes)) {
+                throw new GradleException("正式包映射与编译结果不一致，请重新执行 compileJava --rerun jar")
+            }
+        }
+    }
     manifest {
         attributes([
                 'Specification-Title': project.mod_id,

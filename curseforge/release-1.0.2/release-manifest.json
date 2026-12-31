@@ -1,0 +1,32 @@
+{
+  "projectId": "1909314",
+  "account": "primary",
+  "files": [
+    {
+      "minecraft": "1.20.1",
+      "artifact": "E:\\模组\\发cf的模组\\AAA-MCR bug 修复\\帕斯特之梦bug修复\\1201-forge-pasterdreambugfix\\build\\libs\\pasterdreambugfix-1.20.1-forge-1.0.2.jar",
+      "sha256": "79039e59cb9e3820050e44d5c347602f5533005311302e543b099975a5b3ac92",
+      "metadata": {
+        "changelog": "- Existing single-player worlds now request the chunks for a missing underground shadow door together before placing it. This applies when one-time structure generation is enabled. Set `prefetchShadowDoor` to `false` in `config/pasterdreambugfix-common.toml` to turn it off.\n- Added `thundercloudRetaliation` in the same file. Both types of thundercloud still retaliate by default. Turning it off keeps their lightning immunity and the protection against chain reactions.\n\n---\n\n- 已有单人存档需要补建地下暗影门时，会在放置前一次请求覆盖范围内的区块。此优化在开启固定结构仅生成一次时生效，可在 `config/pasterdreambugfix-common.toml` 中将 `prefetchShadowDoor` 设为 `false` 关闭。\n- 同一配置文件新增 `thundercloudRetaliation`。普通雷云和高压雷云默认仍会反击。关闭反击后，雷击免疫和防连锁反击修复仍然生效。",
+        "changelogType": "markdown",
+        "displayName": "1.20.1-Forge-PasterDream Bug Fixes-1.0.2",
+        "gameVersions": [
+          9990,
+          7498,
+          8326,
+          9638,
+          9639
+        ],
+        "releaseType": "release",
+        "relations": {
+          "projects": [
+            {
+              "type": "requiredDependency",
+              "slug": "pasterdream"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
   "refmap": "pasterdreambugfix.refmap.json",
   "mixins": [
     "AcceptedHitMixin",
+    "DoorChunkAccess",
     "AccumulatorInputMixin",
     "AccumulatorNoteMixin",
     "AccumulatorSlotMixin",

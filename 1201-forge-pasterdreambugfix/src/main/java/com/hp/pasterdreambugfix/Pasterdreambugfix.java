@@ -35,6 +35,8 @@ public final class Pasterdreambugfix {
     public static final ForgeConfigSpec.IntValue SUMMON_LIMIT;
     public static final ForgeConfigSpec.IntValue COTTAGE_WEIGHT;
     public static final ForgeConfigSpec.BooleanValue WORLD_STRUCTURES_ONCE;
+    public static final ForgeConfigSpec.BooleanValue PREFETCH_SHADOW_DOOR;
+    public static final ForgeConfigSpec.BooleanValue THUNDERCLOUD_RETALIATION;
     public static final ForgeConfigSpec.BooleanValue RESTORE_MELTDREAM_CHEST_LOOT;
     private static final ForgeConfigSpec.IntValue TRACKING;
     private static final ForgeConfigSpec.BooleanValue MAP_COLORS;
@@ -51,6 +53,10 @@ public final class Pasterdreambugfix {
                 .defineInRange("desertCottageWeight", 10, 0, 150);
         WORLD_STRUCTURES_ONCE = builder.comment("仅在每个维度首次加载时生成原模组的固定世界结构（地下暗影门、出生点梦境裂隙与暗影出生点），避免重复进档卡顿及覆盖已有方块与灯笼状态。关闭后恢复每次进档重新放置。")
                 .define("worldStructuresOnce", true);
+        PREFETCH_SHADOW_DOOR = builder.comment("已有单人存档首次补建地下暗影门时，提前请求模板覆盖的区块。仅在 worldStructuresOnce 开启时生效。")
+                .define("prefetchShadowDoor", true);
+        THUNDERCLOUD_RETALIATION = builder.comment("普通雷云和高压雷云有效受伤后反击。关闭时仍保留雷击免疫和连锁反击修复。")
+                .define("thundercloudRetaliation", true);
         RESTORE_MELTDREAM_CHEST_LOOT = builder.comment("恢复 beta0.4.2 中融梦宝箱二阶/三阶震动对应的稀有战利品结算，解决开箱始终只出基础低级物品的问题。")
                 .define("restoreMeltdreamChestLoot", true);
         SPEC = builder.build();
@@ -58,6 +64,14 @@ public final class Pasterdreambugfix {
 
     public static boolean worldStructuresOnce() {
         return !SPEC.isLoaded() || WORLD_STRUCTURES_ONCE.get();
+    }
+
+    public static boolean prefetchShadowDoor() {
+        return !SPEC.isLoaded() || PREFETCH_SHADOW_DOOR.get();
+    }
+
+    public static boolean thundercloudRetaliation() {
+        return !SPEC.isLoaded() || THUNDERCLOUD_RETALIATION.get();
     }
 
     public static boolean restoreMeltdreamChestLoot() {

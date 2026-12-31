@@ -1,5 +1,6 @@
 package com.hp.pasterdreambugfix;
 
+import com.hp.pasterdreambugfix.mixin.DoorChunkAccess;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -200,6 +202,25 @@ public final class WorldStructureState extends SavedData {
                 .setRotation(Rotation.NONE)
                 .setMirror(Mirror.NONE)
                 .setIgnoreEntities(false);
+        if (DOOR_TEMPLATE.equals(templateId) && level.dimension() == Level.OVERWORLD
+                && level.getGameTime() > 0 && level.getServer().isSameThread() && level.getServer().isSingleplayer()
+                && Pasterdreambugfix.prefetchShadowDoor() && pos.getY() == -60
+                && level.getChunkSource() instanceof DoorChunkAccess requests) {
+            // 仅预取原版满包围盒暗影门。其他模板和替换尺寸的数据包沿用正常放置流程。
+            var size = template.getSize();
+            if (size.getX() == 45 && size.getY() == 42 && size.getZ() == 45) {
+                int maxX = (pos.getX() + size.getX() - 1) >> 4;
+                int maxZ = (pos.getZ() + size.getZ() - 1) >> 4;
+                int count = 0;
+                for (int x = pos.getX() >> 4; x <= maxX; x++) {
+                    for (int z = pos.getZ() >> 4; z <= maxZ; z++) {
+                        requests.pd$requestDoorChunk(x, z, ChunkStatus.FULL, true);
+                        count++;
+                    }
+                }
+                Pasterdreambugfix.LOGGER.debug("Requested {} chunks before placing shadow door at {}", count, pos);
+            }
+        }
         return template.placeInWorld(level, pos, pos, settings, level.random, 3);
     }
 }

@@ -1,5 +1,6 @@
 package com.hp.pasterdreambugfix.mixin;
 
+import com.hp.pasterdreambugfix.Pasterdreambugfix;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -126,7 +127,7 @@ abstract class AcceptedHitMixin {
             BlackBeetleMotherPr0Procedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity);
         } else if (entity instanceof CrazyTerrorbeakEntity) {
             CrazyTerrorbeakPr2Procedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity);
-        } else if (entity instanceof HighvoltageThundercloudEntity) {
+        } else if (entity instanceof HighvoltageThundercloudEntity && Pasterdreambugfix.thundercloudRetaliation()) {
             HighvoltageThundercloudPr1Procedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ());
         } else if (entity instanceof JellyfishEntity) {
             JellyfishPr1Procedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ());
@@ -138,7 +139,7 @@ abstract class AcceptedHitMixin {
             ShadowSquealGhost0Pr0Procedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity);
         } else if (entity instanceof TerrorbeakEntity) {
             TerrorbeakPr2Procedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity);
-        } else if (entity instanceof ThundercloudEntity) {
+        } else if (entity instanceof ThundercloudEntity && Pasterdreambugfix.thundercloudRetaliation()) {
             ThundercloudPr1Procedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ());
         }
     }
